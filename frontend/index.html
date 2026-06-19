@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papua-IIH — Hybrid Intelligence Platform</title>
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --brand-primary: #0d47a1;
+  --brand-accent: #b8860b;
+  --sidebar-w: 240px;
+  --topbar-h: 60px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f4f6fb;
+  color: #1a2332;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: #0d47a1;
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto;
+  box-shadow: 2px 0 12px rgba(13,71,161,.18);
+}
+
+.sidebar-brand {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.sidebar-brand .brand-logo {
+  width: 38px; height: 38px;
+  background: #fff; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 14px; color: #0d47a1;
+}
+.sidebar-brand .brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700; font-size: 15px; color: #fff; line-height: 1.1;
+}
+.sidebar-brand .brand-sub {
+  font-size: 10px; color: rgba(255,255,255,.6); letter-spacing: .04em;
+}
+
+.sidebar-nav { padding: 10px 8px; flex: 1; }
+.nav-section-label {
+  font-size: 9px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(255,255,255,.4);
+  padding: 14px 10px 6px;
+}
+.nav-item-btn {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 9px 12px; border: none;
+  background: transparent; border-radius: 8px;
+  color: rgba(255,255,255,.75); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .15s; text-align: left;
+  margin-bottom: 2px;
+}
+.nav-item-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.nav-item-btn.active { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+.nav-item-btn .bi { font-size: 16px; }
+.nav-badge { margin-left: auto; font-size: 10px; background: rgba(255,255,255,.2); color: #fff; padding: 1px 7px; border-radius: 99px; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed; top: 0; left: var(--sidebar-w); right: 0;
+  height: var(--topbar-h); background: #fff;
+  border-bottom: 1px solid #e0e7f0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; z-index: 90;
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+}
+.topbar-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 16px; color: #0d47a1; }
+.topbar-sub { font-size: 11px; color: #8a95a3; }
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--topbar-h);
+  padding: 24px;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+/* ── CARDS ── */
+.card { border: none; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+.card-header { border-bottom: 1px solid #f0f4f8; background: transparent; font-weight: 600; padding: 14px 18px; }
+
+/* KPI Card */
+.kpi-card { border-radius: 14px; padding: 20px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+.kpi-card .kpi-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.kpi-card .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.1; }
+.kpi-card .kpi-label { font-size: 12px; color: #8a95a3; font-weight: 500; margin-top: 2px; }
+.kpi-card .kpi-badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+
+/* IRI Gauge */
+.iri-gauge { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.iri-gauge svg { transform: rotate(-90deg); }
+.iri-label { position: absolute; text-align: center; }
+
+/* Score bar */
+.score-bar { height: 6px; border-radius: 3px; background: #e8ecf0; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 3px; transition: width .6s ease; }
+
+/* Map visualization */
+.region-map-container { position: relative; background: #fff; border-radius: 14px; overflow: hidden; }
+.map-region { cursor: pointer; transition: opacity .15s; }
+.map-region:hover { opacity: .8; }
+.map-tooltip { position: absolute; background: rgba(13,23,48,.92); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 12px; pointer-events: none; z-index: 10; min-width: 200px; backdrop-filter: blur(6px); }
+
+/* Table */
+.data-table { font-size: 13px; }
+.data-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8a95a3; font-weight: 600; background: #f8fafb; border-bottom: 1px solid #e8ecf0; }
+.data-table td { vertical-align: middle; border-color: #f0f4f8; }
+.data-table tr:hover td { background: #f8fafb; }
+
+/* Form */
+.form-section { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 16px; }
+.form-section-title { font-weight: 700; font-size: 15px; color: #0d47a1; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e8f0fe; display: flex; align-items: center; gap: 8px; }
+.form-label { font-size: 13px; font-weight: 500; color: #374151; }
+.field-hint { font-size: 11px; color: #8a95a3; margin-top: 3px; }
+.form-control, .form-select { font-size: 13px; border-color: #e0e7f0; border-radius: 8px; padding: 8px 12px; }
+.form-control:focus, .form-select:focus { border-color: #0d47a1; box-shadow: 0 0 0 3px rgba(13,71,161,.1); }
+
+/* AI Narrative box */
+.ai-narrative { background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%); border-left: 3px solid #0d47a1; border-radius: 0 10px 10px 0; padding: 14px 16px; font-size: 13px; line-height: 1.7; color: #1a2332; }
+.ai-badge { display: inline-flex; align-items: center; gap: 5px; background: #0d47a1; color: #fff; padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 600; letter-spacing: .04em; margin-bottom: 8px; }
+
+/* Sections */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Project card */
+.project-card { border-radius: 14px; border: 1px solid #e8ecf0; background: #fff; transition: all .2s; }
+.project-card:hover { box-shadow: 0 6px 20px rgba(13,71,161,.12); transform: translateY(-2px); border-color: #0d47a1; }
+.project-card .sector-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+
+/* Charts */
+.mini-chart { height: 80px; display: flex; align-items: flex-end; gap: 4px; }
+.mini-bar { flex: 1; border-radius: 3px 3px 0 0; transition: height .6s ease; position: relative; }
+.mini-bar .bar-val { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #8a95a3; white-space: nowrap; }
+
+/* Status chips */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 60px 20px; color: #8a95a3; }
+.empty-state .bi { font-size: 48px; color: #c0ccd8; margin-bottom: 12px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f0f4f8; }
+::-webkit-scrollbar-thumb { background: #c0ccd8; border-radius: 3px; }
+
+/* Page heading */
+.page-heading { margin-bottom: 22px; }
+.page-heading h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; color: #0d47a1; margin-bottom: 3px; }
+.page-heading p { font-size: 13px; color: #8a95a3; }
+.page-heading .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #b8860b; margin-bottom: 4px; }
+
+/* Modal improvements */
+.modal-content { border-radius: 16px; border: none; }
+.modal-header { border-bottom: 1px solid #f0f4f8; padding: 18px 22px; }
+.modal-footer { border-top: 1px solid #f0f4f8; }
+
+/* Loading spinner */
+.spinner-border-sm { width: 14px; height: 14px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .main-content { margin-left: 0; }
+  .topbar { left: 0; }
+}
+
+/* Tooltip custom */
+.field-tooltip { cursor: help; color: #8a95a3; }
+.field-tooltip:hover { color: #0d47a1; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand d-flex align-items-center gap-2">
+    <div class="brand-logo">IIH</div>
+    <div>
+      <div class="brand-name">Papua-IIH</div>
+      <div class="brand-sub">Hybrid Intelligence Platform</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Platform</div>
+    <button class="nav-item-btn active" data-view="landing">
+      <i class="bi bi-house-door-fill"></i> Beranda
+    </button>
+    <button class="nav-item-btn" data-view="ai-engine">
+      <i class="bi bi-cpu-fill"></i> AI Engine Dashboard
+    </button>
+
+    <div class="nav-section-label">Modul Data</div>
+    <button class="nav-item-btn" data-view="marketplace">
+      <i class="bi bi-briefcase-fill"></i> Marketplace Proyek
+    </button>
+    <button class="nav-item-btn" data-view="digital-twin">
+      <i class="bi bi-map-fill"></i> Digital Twin Wilayah
+    </button>
+    <button class="nav-item-btn" data-view="inflation">
+      <i class="bi bi-graph-up-arrow"></i> Monitoring Inflasi
+    </button>
+    <button class="nav-item-btn" data-view="forum">
+      <i class="bi bi-people-fill"></i> Forum FAH-PB
+    </button>
+    <button class="nav-item-btn" data-view="ulayat">
+      <i class="bi bi-shield-fill-check"></i> Hak Ulayat & Equity
+    </button>
+
+    <div class="nav-section-label">Komando</div>
+    <button class="nav-item-btn" data-view="command">
+      <i class="bi bi-grid-fill"></i> Executive Command
+    </button>
+  </nav>
+
+  <div class="p-3 border-top border-white border-opacity-10">
+    <div class="d-flex align-items-center gap-2">
+      <span class="dot-live" style="width:8px;height:8px;border-radius:50%;background:#4caf50;display:inline-block;box-shadow:0 0 6px #4caf50;"></span>
+      <span style="font-size:10px;color:rgba(255,255,255,.5)">Sistem Aktif · v4.0</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════
+     TOPBAR
+══════════════════════════════════════════ -->
+<header class="topbar">
+  <div>
+    <div class="topbar-title" id="topbarTitle">Beranda</div>
+    <div class="topbar-sub" id="topbarSub">Papua Integrated Intelligence for Hilirisasi</div>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <span class="badge" style="background:#e8f0fe;color:#0d47a1;font-size:11px;padding:5px 12px;">
+      <i class="bi bi-database-fill me-1"></i>Manual Input + AI Analysis
+    </span>
+    <span id="liveClock" class="text-muted" style="font-size:12px;font-family:monospace;"></span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════ -->
+<main class="main-content">
+
+<!-- ─────────────────── BERANDA ─────────────────── -->
+<section class="view active" id="view-landing">
+  <div class="page-heading">
+    <div class="eyebrow">Pemerintah Provinsi Papua Barat</div>
+    <h2><i class="bi bi-houses-fill me-2"></i>Selamat Datang di Papua-IIH</h2>
+    <p>Platform kecerdasan ekonomi hilirisasi berbasis input data manual dan analisis AI. Masukkan data, dapatkan insight strategis.</p>
+  </div>
+
+  <!-- IRI + KPI Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="kpi-card h-100 d-flex flex-column align-items-center justify-content-center text-center" style="background:linear-gradient(135deg,#0d47a1,#1565c0);">
+        <div style="position:relative;width:120px;height:120px;margin-bottom:8px;">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#b8860b" stroke-width="10"
+              stroke-dasharray="314" id="iriCircle" stroke-dashoffset="314" stroke-linecap="round"
+              style="transform-origin:center;transform:rotate(-90deg);transition:stroke-dashoffset .8s ease;"/>
+          </svg>
+          <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;">
+            <div id="iriValue" style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:26px;color:#fff;line-height:1;">—</div>
+            <div style="font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.08em;">IRI SCORE</div>
+          </div>
+        </div>
+        <div id="iriAssessment" style="font-size:13px;color:rgba(255,255,255,.85);font-weight:600;">Papua Integrated Readiness Index</div>
+        <div id="iriSub" style="font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;">Belum ada data</div>
+      </div>
+    </div>
+    <div class="col-md-9">
+      <div class="row g-3">
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="kpi-icon bg-primary bg-opacity-10 text-primary mb-2"><i class="bi bi-briefcase-fill"></i></div>
+            <div class="kpi-value text-primary" id="kpiProjects">0</div>
+            <div class="kpi-label">Proyek Investasi</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="kpi-icon bg-success bg-opacity-10 text-success mb-2"><i class="bi bi-geo-alt-fill"></i></div>
+            <div class="kpi-value text-success" id="kpiRegions">0</div>
+            <div class="kpi-label">Wilayah Terpetakan</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="kpi-icon bg-warning bg-opacity-10 text-warning mb-2"><i class="bi bi-basket-fill"></i></div>
+            <div class="kpi-value text-warning" id="kpiCommodities">0</div>
+            <div class="kpi-label">Komoditas Dipantau</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="kpi-icon bg-info bg-opacity-10 text-info mb-2"><i class="bi bi-people-fill"></i></div>
+            <div class="kpi-value text-info" id="kpiAdat">0</div>
+            <div class="kpi-label">Wilayah Adat</div>
+          </div>
+        </div>
+      </div>
+      <!-- AI Insights -->
+      <div class="card mt-3">
+        <div class="card-header d-flex align-items-center gap-2">
+          <i class="bi bi-lightbulb-fill text-warning"></i>
+          <span>Insight AI Terkini</span>
+        </div>
+        <div class="card-body p-0">
+          <div id="insightsList" class="list-group list-group-flush"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thematic Map + Quick Actions -->
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card h-100">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-map me-2"></i>Peta Tematik Papua Barat</span>
+          <small class="text-muted">Klik wilayah untuk detail</small>
+        </div>
+        <div class="card-body p-2">
+          <div id="thematicMap" style="min-height:280px;background:#f0f4f8;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;">
+            <div id="mapContent" class="w-100 h-100" style="padding:8px;"></div>
+          </div>
+          <!-- Legend -->
+          <div class="d-flex gap-3 mt-2 px-2 flex-wrap">
+            <span style="font-size:11px;color:#555;"><span style="width:12px;height:12px;background:#198754;display:inline-block;border-radius:3px;margin-right:4px;"></span>Siap Investasi</span>
+            <span style="font-size:11px;color:#555;"><span style="width:12px;height:12px;background:#ffc107;display:inline-block;border-radius:3px;margin-right:4px;"></span>Berkembang</span>
+            <span style="font-size:11px;color:#555;"><span style="width:12px;height:12px;background:#dc3545;display:inline-block;border-radius:3px;margin-right:4px;"></span>Prioritas Pembangunan</span>
+            <span style="font-size:11px;color:#555;"><span style="width:12px;height:12px;background:#6c757d;display:inline-block;border-radius:3px;margin-right:4px;"></span>Belum Ada Data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-lightning-fill me-2 text-warning"></i>Mulai Input Data</div>
+        <div class="card-body">
+          <p class="text-muted small mb-3">Masukkan data untuk mendapatkan analisis AI dan skor kesiapan wilayah secara otomatis.</p>
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary d-flex align-items-center gap-2" onclick="goToView('marketplace');openProjectModal()">
+              <i class="bi bi-plus-circle-fill"></i> Tambah Proyek Investasi
+            </button>
+            <button class="btn btn-outline-success d-flex align-items-center gap-2" onclick="goToView('digital-twin');openRegionModal()">
+              <i class="bi bi-geo-alt-fill"></i> Input Data Wilayah
+            </button>
+            <button class="btn btn-outline-warning d-flex align-items-center gap-2" onclick="goToView('inflation');openCommodityModal()">
+              <i class="bi bi-graph-up-arrow"></i> Input Harga Komoditas
+            </button>
+            <button class="btn btn-outline-info d-flex align-items-center gap-2" onclick="goToView('ulayat');openAdatModal()">
+              <i class="bi bi-shield-fill-check"></i> Input Data Hak Ulayat
+            </button>
+          </div>
+          <hr>
+          <div id="executiveSummaryBox" class="ai-narrative" style="display:none;max-height:160px;overflow-y:auto;font-size:12px;"></div>
+          <p id="noDataMsg" class="text-center text-muted small py-3"><i class="bi bi-info-circle me-1"></i>Mulai masukkan data untuk melihat Executive Summary AI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── AI ENGINE DASHBOARD ─────────────────── -->
+<section class="view" id="view-ai-engine">
+  <div class="page-heading">
+    <div class="eyebrow">Modul 01</div>
+    <h2><i class="bi bi-cpu-fill me-2"></i>AI Engine Dashboard</h2>
+    <p>Pusat analisis cerdas yang membaca seluruh data dari semua modul dan menghasilkan insight strategis secara otomatis.</p>
+  </div>
+
+  <div class="row g-3 mb-4" id="aiScoreCards">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Analisis Proyek Investasi</div>
+        <div class="card-body" id="aiProjectAnalysis">
+          <div class="empty-state"><i class="bi bi-briefcase"></i><p>Belum ada proyek diinput</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-map me-2 text-success"></i>Ranking Wilayah</div>
+        <div class="card-body p-0">
+          <div id="aiRegionRanking" class="table-responsive">
+            <div class="empty-state"><i class="bi bi-geo-alt"></i><p>Belum ada data wilayah</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-file-text-fill me-2 text-warning"></i>Executive Summary AI</div>
+        <div class="card-body">
+          <div class="ai-badge mb-2"><i class="bi bi-cpu-fill me-1"></i>AI GENERATED</div>
+          <div id="aiExecutiveNarrative" class="ai-narrative">
+            Belum ada data untuk dianalisis. Mulai dengan memasukkan data proyek investasi, data wilayah, atau data komoditas melalui modul yang tersedia.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── MARKETPLACE ─────────────────── -->
+<section class="view" id="view-marketplace">
+  <div class="page-heading d-flex align-items-start justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="eyebrow">Modul 02</div>
+      <h2><i class="bi bi-briefcase-fill me-2"></i>Investable Project Marketplace</h2>
+      <p>Kelola proyek investasi, dapatkan skor kelayakan dan analisis AI secara otomatis.</p>
+    </div>
+    <button class="btn btn-primary d-flex align-items-center gap-2" onclick="openProjectModal()">
+      <i class="bi bi-plus-lg"></i> Tambah Proyek
+    </button>
+  </div>
+
+  <!-- Filter -->
+  <div class="card mb-3">
+    <div class="card-body py-2 px-3">
+      <div class="row g-2 align-items-center">
+        <div class="col-auto"><label class="form-label mb-0 small fw-semibold">Filter:</label></div>
+        <div class="col-auto">
+          <select class="form-select form-select-sm" id="filterSector" onchange="renderProjects()">
+            <option value="">Semua Sektor</option>
+            <option>Perikanan</option><option>Pertanian</option><option>Kehutanan</option>
+            <option>Pariwisata</option><option>Energi</option><option>Industri</option>
+          </select>
+        </div>
+        <div class="col-auto">
+          <select class="form-select form-select-sm" id="filterAssessment" onchange="renderProjects()">
+            <option value="">Semua Status</option>
+            <option>Layak Ditawarkan</option><option>Perlu Perbaikan</option><option>Risiko Tinggi</option>
+          </select>
+        </div>
+        <div class="col-auto ms-auto" id="projectCount">
+          <span class="badge bg-primary bg-opacity-10 text-primary px-3">0 proyek</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3" id="projectCards">
+    <div class="col-12 empty-state">
+      <i class="bi bi-briefcase d-block"></i>
+      <p class="fw-semibold">Belum ada proyek</p>
+      <p class="small">Klik "Tambah Proyek" untuk memasukkan data proyek investasi pertama Anda.</p>
+      <button class="btn btn-primary btn-sm mt-2" onclick="openProjectModal()"><i class="bi bi-plus-lg me-1"></i>Tambah Proyek</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── DIGITAL TWIN ─────────────────── -->
+<section class="view" id="view-digital-twin">
+  <div class="page-heading d-flex align-items-start justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="eyebrow">Modul 03</div>
+      <h2><i class="bi bi-map-fill me-2"></i>Digital Twin Papua Barat</h2>
+      <p>Peta tematik interaktif berbasis data manual. Setiap wilayah mendapat skor kesiapan dari AI.</p>
+    </div>
+    <button class="btn btn-success d-flex align-items-center gap-2" onclick="openRegionModal()">
+      <i class="bi bi-plus-lg"></i> Input Data Wilayah
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-map me-2"></i>Peta Tematik Kesiapan Wilayah</div>
+        <div class="card-body p-2">
+          <div id="dtMapContainer" style="min-height:300px;background:#f0f4f8;border-radius:10px;padding:8px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-trophy-fill me-2 text-warning"></i>Ranking Wilayah</div>
+        <div class="card-body p-0">
+          <div id="regionRankTable">
+            <div class="empty-state"><i class="bi bi-geo-alt d-block"></i><p class="small">Belum ada data wilayah</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-list-ul me-2"></i>Detail Wilayah</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table data-table mb-0">
+              <thead>
+                <tr>
+                  <th>Wilayah</th><th>Penduduk</th><th>Infrastruktur</th>
+                  <th>Konektivitas</th><th>Ekonomi</th><th>Status</th><th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="regionTableBody">
+                <tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data wilayah diinput</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── INFLASI ─────────────────── -->
+<section class="view" id="view-inflation">
+  <div class="page-heading d-flex align-items-start justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="eyebrow">Modul 04</div>
+      <h2><i class="bi bi-graph-up-arrow me-2"></i>Monitoring Inflasi & MTHI</h2>
+      <p>Pantau perubahan harga komoditas dan dapatkan prediksi serta rekomendasi intervensi dari AI.</p>
+    </div>
+    <button class="btn btn-warning d-flex align-items-center gap-2" onclick="openCommodityModal()">
+      <i class="bi bi-plus-lg"></i> Input Harga Komoditas
+    </button>
+  </div>
+
+  <div class="row g-3 mb-3" id="inflationKpi">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-basket-fill me-2 text-warning"></i>Daftar Komoditas & Perubahan Harga</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table data-table mb-0">
+              <thead>
+                <tr><th>Komoditas</th><th>Harga Bulan Lalu</th><th>Harga Sekarang</th><th>Perubahan</th><th>Prediksi Bulan Depan</th><th>Risiko</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="commodityTableBody">
+                <tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data komoditas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-lightbulb-fill me-2 text-warning"></i>Rekomendasi AI</div>
+        <div class="card-body" id="inflationRecommendations">
+          <div class="empty-state"><i class="bi bi-basket d-block"></i><p class="small">Masukkan data harga untuk rekomendasi</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── FORUM ─────────────────── -->
+<section class="view" id="view-forum">
+  <div class="page-heading d-flex align-items-start justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="eyebrow">Modul 05</div>
+      <h2><i class="bi bi-people-fill me-2"></i>Forum Akselerasi Hilirisasi (FAH-PB)</h2>
+      <p>Kelola agenda dan kegiatan, AI menghasilkan ringkasan dan rekomendasi tindak lanjut otomatis.</p>
+    </div>
+    <button class="btn btn-info text-white d-flex align-items-center gap-2" onclick="openForumModal()">
+      <i class="bi bi-plus-lg"></i> Tambah Kegiatan
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-calendar-event-fill me-2"></i>Daftar Kegiatan</div>
+        <div class="card-body p-0" id="forumList">
+          <div class="empty-state"><i class="bi bi-calendar3 d-block"></i><p>Belum ada kegiatan diinput</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-clipboard2-check-fill me-2 text-success"></i>Status Program</div>
+        <div class="card-body" id="forumStats">
+          <div class="text-muted small text-center py-3">Belum ada kegiatan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── ULAYAT ─────────────────── -->
+<section class="view" id="view-ulayat">
+  <div class="page-heading d-flex align-items-start justify-content-between flex-wrap gap-2">
+    <div>
+      <div class="eyebrow">Modul 06</div>
+      <h2><i class="bi bi-shield-fill-check me-2"></i>Hak Ulayat & Community Equity</h2>
+      <p>Analisis sosial, distribusi manfaat, dan risiko konflik berdasarkan data komunitas adat.</p>
+    </div>
+    <button class="btn btn-secondary d-flex align-items-center gap-2" onclick="openAdatModal()">
+      <i class="bi bi-plus-lg"></i> Input Data Adat
+    </button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-list-check me-2"></i>Daftar Wilayah Adat</div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table data-table mb-0">
+              <thead>
+                <tr><th>Wilayah Adat</th><th>Komunitas</th><th>Equity (%)</th><th>Penerimaan Sosial</th><th>Risiko Konflik</th><th>Rekomendasi</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="adatTableBody">
+                <tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data wilayah adat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>Distribusi Equity Komunitas</div>
+        <div class="card-body" id="equityChart">
+          <div class="empty-state"><i class="bi bi-shield-check d-block"></i><p class="small">Belum ada data adat</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────── COMMAND CENTER ─────────────────── -->
+<section class="view" id="view-command">
+  <div class="page-heading">
+    <div class="eyebrow">Modul 07 — Eksekutif</div>
+    <h2><i class="bi bi-grid-fill me-2"></i>Executive Command Center</h2>
+    <p>Ringkasan seluruh indikator Papua Barat dalam satu tampilan. Dibuat untuk Gubernur, Kepala Daerah, dan Investor.</p>
+  </div>
+
+  <!-- Score Cards -->
+  <div class="row g-3 mb-4" id="commandScoreCards"></div>
+
+  <!-- Executive Summary -->
+  <div class="card mb-4">
+    <div class="card-header d-flex align-items-center gap-2">
+      <i class="bi bi-file-earmark-text-fill text-primary"></i>
+      <span>Executive Summary Papua Barat</span>
+      <span class="ms-auto badge bg-primary bg-opacity-10 text-primary" style="font-size:10px;"><i class="bi bi-cpu-fill me-1"></i>AI Generated</span>
+    </div>
+    <div class="card-body">
+      <div class="ai-narrative" id="commandNarrative" style="white-space:pre-line;">
+Belum ada data untuk dianalisis. Silakan masukkan data melalui modul Marketplace, Digital Twin, Monitoring Inflasi, Forum, dan Hak Ulayat.
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-bar-chart-steps me-2"></i>Skor per Indikator</div>
+        <div class="card-body" id="commandRadarChart">
+          <div class="empty-state py-4"><i class="bi bi-bar-chart d-block"></i><p class="small">Masukkan data untuk melihat grafik</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-trophy-fill me-2 text-warning"></i>Top Wilayah Prioritas</div>
+        <div class="card-body p-0" id="commandTopRegions">
+          <div class="empty-state py-4"><i class="bi bi-geo-alt d-block"></i><p class="small">Belum ada data wilayah</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header"><i class="bi bi-briefcase-fill me-2 text-success"></i>Status Proyek Investasi</div>
+        <div class="card-body" id="commandProjectStatus">
+          <div class="empty-state py-4"><i class="bi bi-briefcase d-block"></i><p class="small">Belum ada proyek</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main><!-- end main-content -->
+
+<!-- ══════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════ -->
+
+<!-- Modal: Tambah Proyek -->
+<div class="modal fade" id="projectModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-briefcase-fill me-2 text-primary"></i>Form Input Proyek Investasi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info d-flex gap-2 py-2 mb-3" style="font-size:12px;">
+          <i class="bi bi-info-circle-fill mt-1"></i>
+          <span>Isi form ini sesuai kondisi nyata proyek. AI akan menghitung skor kelayakan dan menghasilkan analisis otomatis setelah Anda menyimpan.</span>
+        </div>
+        <form id="projectForm">
+          <div class="form-section">
+            <div class="form-section-title"><i class="bi bi-info-circle-fill"></i>Informasi Dasar Proyek</div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Nama Proyek <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" name="name" placeholder="Contoh: Kawasan Hilirisasi Sagu Sorong" required>
+                <div class="field-hint"><i class="bi bi-question-circle me-1"></i>Nama lengkap proyek investasi yang akan ditawarkan</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kabupaten/Kota <span class="text-danger">*</span></label>
+                <select class="form-select" name="regency" required>
+                  <option value="">-- Pilih Kabupaten --</option>
+                  <option>Fakfak</option><option>Kaimana</option><option>Teluk Wondama</option>
+                  <option>Teluk Bintuni</option><option>Manokwari</option><option>Sorong Selatan</option>
+                  <option>Sorong</option><option>Raja Ampat</option><option>Tambrauw</option>
+                  <option>Maybrat</option><option>Manokwari Selatan</option><option>Pegunungan Arfak</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Sektor Proyek <span class="text-danger">*</span></label>
+                <select class="form-select" name="sector" required>
+                  <option value="">-- Pilih Sektor --</option>
+                  <option>Perikanan</option><option>Pertanian</option><option>Kehutanan</option>
+                  <option>Pariwisata</option><option>Energi</option><option>Industri</option><option>Pertambangan</option>
+                </select>
+                <div class="field-hint">Sektor utama kegiatan ekonomi proyek ini</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Deskripsi Proyek</label>
+                <textarea class="form-control" name="description" rows="3" placeholder="Jelaskan secara singkat apa yang akan dilakukan dalam proyek ini, produk apa yang dihasilkan, dan siapa yang akan diuntungkan..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="bi bi-currency-dollar"></i>Data Ekonomi & Kapasitas</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nilai Investasi yang Dibutuhkan (Rp)</label>
+                <input type="number" class="form-control" name="investment_value" placeholder="Contoh: 5000000000 (Rp 5 Miliar)" min="0">
+                <div class="field-hint">Total biaya yang dibutuhkan untuk membangun dan menjalankan proyek (dalam Rupiah)</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Luas Area Proyek (Hektar)</label>
+                <input type="number" class="form-control" name="area_ha" placeholder="Contoh: 50" min="0" step="0.1">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Estimasi Produksi Tahunan (Ton/Unit)</label>
+                <input type="number" class="form-control" name="annual_production" placeholder="Contoh: 500" min="0">
+                <div class="field-hint">Berapa banyak produk yang dihasilkan per tahun setelah beroperasi penuh</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Jumlah Tenaga Kerja yang Dibutuhkan</label>
+                <input type="number" class="form-control" name="workers_needed" placeholder="Contoh: 150" min="0">
+                <div class="field-hint">Berapa orang yang akan dipekerjakan saat proyek beroperasi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="bi bi-check-circle-fill"></i>Kesiapan Proyek</div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Status Lahan</label>
+                <select class="form-select" name="land_status">
+                  <option value="tersedia">✅ Tersedia — Lahan sudah ada</option>
+                  <option value="proses">🔄 Proses — Sedang diurus</option>
+                  <option value="belum tersedia">❌ Belum Tersedia</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Status Hak Ulayat/Adat</label>
+                <select class="form-select" name="adat_status">
+                  <option value="disetujui">✅ Disetujui masyarakat</option>
+                  <option value="proses konsultasi">🔄 Proses Konsultasi</option>
+                  <option value="belum disetujui">❌ Belum Ada Persetujuan</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Kesiapan Infrastruktur (%)</label>
+                <input type="range" class="form-range" name="infrastructure_readiness_pct" min="0" max="100" value="50"
+                  oninput="document.getElementById('infraPctDisplay').textContent=this.value+'%'">
+                <div class="d-flex justify-content-between"><small class="text-muted">0% — Belum ada</small><strong id="infraPctDisplay">50%</strong><small class="text-muted">100% — Lengkap</small></div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary d-flex align-items-center gap-2" onclick="saveProject()">
+          <i class="bi bi-cpu-fill"></i> Simpan & Analisis AI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Input Wilayah -->
+<div class="modal fade" id="regionModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-geo-alt-fill me-2 text-success"></i>Form Input Data Wilayah</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="regionForm">
+          <div class="form-section">
+            <div class="form-section-title"><i class="bi bi-map-fill"></i>Identitas Wilayah</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nama Kabupaten/Kota <span class="text-danger">*</span></label>
+                <select class="form-select" name="name" required>
+                  <option value="">-- Pilih --</option>
+                  <option>Fakfak</option><option>Kaimana</option><option>Teluk Wondama</option>
+                  <option>Teluk Bintuni</option><option>Manokwari</option><option>Sorong Selatan</option>
+                  <option>Sorong</option><option>Raja Ampat</option><option>Tambrauw</option>
+                  <option>Maybrat</option><option>Manokwari Selatan</option><option>Pegunungan Arfak</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Jumlah Penduduk</label>
+                <input type="number" class="form-control" name="population" placeholder="Contoh: 85000" min="0">
+                <div class="field-hint">Total penduduk terdaftar</div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">Luas Wilayah (km²)</label>
+                <input type="number" class="form-control" name="area_km2" placeholder="Contoh: 12000" min="0" step="0.1">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Komoditas Unggulan</label>
+                <input type="text" class="form-control" name="main_commodity" placeholder="Contoh: Pala, Ikan Tuna, Sagu">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kapasitas Produksi Komoditas (Ton/tahun)</label>
+                <input type="number" class="form-control" name="commodity_production_capacity" placeholder="Contoh: 2500" min="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title"><i class="bi bi-building"></i>Infrastruktur & Layanan Dasar</div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Persentase Jalan Beraspal (%)</label>
+                <input type="number" class="form-control" name="road_paved_pct" placeholder="0-100" min="0" max="100">
+                <div class="field-hint">Dari total panjang jalan, berapa persen yang sudah beraspal</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Jumlah Pelabuhan</label>
+                <input type="number" class="form-control" name="ports_count" placeholder="Contoh: 2" min="0">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Jumlah Bandara</label>
+                <input type="number" class="form-control" name="airports_count" placeholder="Contoh: 1" min="0">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Jumlah Sekolah (SD-SMA)</label>
+                <input type="number" class="form-control" name="schools_count" placeholder="Contoh: 45" min="0">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Jumlah Fasilitas Kesehatan</label>
+                <input type="number" class="form-control" name="health_facilities_count" placeholder="Contoh: 8" min="0">
+                <div class="field-hint">Puskesmas, klinik, rumah sakit</div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Jumlah UMKM Terdaftar</label>
+                <input type="number" class="form-control" name="umkm_count" placeholder="Contoh: 320" min="0">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Cakupan Listrik (%)</label>
+                <input type="number" class="form-control" name="electric_coverage_pct" placeholder="0-100" min="0" max="100">
+                <div class="field-hint">Persentase rumah tangga yang sudah berlistrik</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Cakupan Internet (%)</label>
+                <input type="number" class="form-control" name="internet_coverage_pct" placeholder="0-100" min="0" max="100">
+                <div class="field-hint">Persentase wilayah yang terjangkau sinyal internet</div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-success d-flex align-items-center gap-2" onclick="saveRegion()">
+          <i class="bi bi-cpu-fill"></i> Simpan & Analisis AI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Input Komoditas -->
+<div class="modal fade" id="commodityModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-graph-up-arrow me-2 text-warning"></i>Input Harga Komoditas</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="commodityForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Komoditas <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="name" placeholder="Contoh: Sagu, Pala, Ikan Tuna, Kakao" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Wilayah Produksi</label>
+              <select class="form-select" name="region">
+                <option value="">-- Pilih Kabupaten --</option>
+                <option>Sorong</option><option>Fakfak</option><option>Manokwari</option>
+                <option>Kaimana</option><option>Teluk Bintuni</option><option>Maybrat</option>
+                <option>Raja Ampat</option><option>Tambrauw</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Harga Bulan Lalu (Rp/kg) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" name="price_last_month" placeholder="Contoh: 8000" min="0" required>
+              <div class="field-hint">Harga rata-rata di pasar lokal bulan kemarin</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Harga Saat Ini (Rp/kg) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" name="price_current" placeholder="Contoh: 9200" min="0" required>
+              <div class="field-hint">Harga rata-rata di pasar lokal bulan ini</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Volume Produksi (Ton/bulan)</label>
+              <input type="number" class="form-control" name="production_volume" placeholder="Contoh: 120" min="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Jumlah Petani/Pelaku Usaha</label>
+              <input type="number" class="form-control" name="farmers_count" placeholder="Contoh: 85" min="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Stok Tersedia (Ton)</label>
+              <input type="number" class="form-control" name="stock_available" placeholder="Contoh: 30" min="0">
+              <div class="field-hint">Perkiraan stok di gudang/pasar saat ini</div>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Satuan</label>
+              <select class="form-select" name="unit">
+                <option>kg</option><option>ton</option><option>liter</option><option>buah</option><option>ikat</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-warning d-flex align-items-center gap-2" onclick="saveCommodity()">
+          <i class="bi bi-cpu-fill"></i> Simpan & Prediksi AI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Forum -->
+<div class="modal fade" id="forumModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-people-fill me-2 text-info"></i>Input Kegiatan FAH-PB</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="forumForm">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label">Nama Kegiatan <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="name" placeholder="Contoh: Rapat Koordinasi Hilirisasi Perikanan Sorong" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tanggal Kegiatan</label>
+              <input type="date" class="form-control" name="date">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Lokasi</label>
+              <input type="text" class="form-control" name="location" placeholder="Contoh: Manokwari, Papua Barat">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Stakeholder yang Terlibat</label>
+              <input type="text" class="form-control" name="stakeholders" placeholder="Contoh: Dinas Perdagangan, BKPM, Koperasi Nelayan, BUMDes">
+              <div class="field-hint">Pisahkan dengan koma jika lebih dari satu pihak</div>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Tujuan Kegiatan</label>
+              <textarea class="form-control" name="objective" rows="2" placeholder="Apa yang ingin dicapai dari kegiatan ini?"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Jumlah Peserta</label>
+              <input type="number" class="form-control" name="participants_count" placeholder="Contoh: 35" min="0">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Hasil Rapat/Kegiatan</label>
+              <textarea class="form-control" name="meeting_result" rows="2" placeholder="Apa yang dihasilkan atau diputuskan dalam kegiatan ini?"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Tindak Lanjut yang Harus Dilakukan</label>
+              <textarea class="form-control" name="follow_up" rows="2" placeholder="Contoh: 1. Dinas Perdagangan menyiapkan data pasar. 2. BKPM menjadwalkan pertemuan dengan investor."></textarea>
+              <div class="field-hint">Pisahkan setiap poin dengan tanda titik atau nomor</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Status Pelaksanaan</label>
+              <select class="form-select" name="status">
+                <option>Direncanakan</option><option>Berjalan</option><option>Selesai</option><option>Ditunda</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-info text-white d-flex align-items-center gap-2" onclick="saveForum()">
+          <i class="bi bi-cpu-fill"></i> Simpan & Analisis AI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Adat -->
+<div class="modal fade" id="adatModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-shield-fill-check me-2 text-secondary"></i>Input Data Hak Ulayat & Komunitas</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="adatForm">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nama Wilayah Adat <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" name="territory_name" placeholder="Contoh: Wilayah Adat Moi" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Nama Suku/Komunitas</label>
+              <input type="text" class="form-control" name="community_name" placeholder="Contoh: Suku Moi Sorong">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Jumlah Kepala Keluarga</label>
+              <input type="number" class="form-control" name="household_count" placeholder="Contoh: 350" min="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Luas Wilayah Adat (Ha)</label>
+              <input type="number" class="form-control" name="area_ha" placeholder="Contoh: 15000" min="0">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Porsi Kepemilikan Komunitas (%)</label>
+              <input type="number" class="form-control" name="community_equity_pct" placeholder="0-100" min="0" max="100">
+              <div class="field-hint">Berapa persen proyek dimiliki/dimanfaatkan komunitas adat</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Komoditas yang Dikelola Komunitas</label>
+              <input type="text" class="form-control" name="managed_commodities" placeholder="Contoh: Sagu, Ikan, Kayu Bakar">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Status Persetujuan Masyarakat</label>
+              <select class="form-select" name="consent_status">
+                <option value="disetujui">✅ Sudah Disetujui</option>
+                <option value="proses konsultasi">🔄 Masih Proses Konsultasi</option>
+                <option value="belum disetujui">❌ Belum Ada Persetujuan</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tingkat Dukungan Masyarakat (%)</label>
+              <input type="number" class="form-control" name="community_support_pct" placeholder="0-100" min="0" max="100">
+              <div class="field-hint">Perkiraan persentase warga yang mendukung proyek</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Potensi Konflik</label>
+              <select class="form-select" name="conflict_potential">
+                <option value="rendah">🟢 Rendah — Kondisi harmonis</option>
+                <option value="sedang">🟡 Sedang — Ada kekhawatiran</option>
+                <option value="tinggi">🔴 Tinggi — Ada pihak yang menolak</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Hasil Musyawarah Komunitas</label>
+              <textarea class="form-control" name="musyawarah_result" rows="2" placeholder="Ringkasan hasil diskusi atau musyawarah yang sudah dilakukan dengan komunitas adat..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-secondary d-flex align-items-center gap-2" onclick="saveAdat()">
+          <i class="bi bi-cpu-fill"></i> Simpan & Analisis AI
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Detail Proyek -->
+<div class="modal fade" id="projectDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="detailModalTitle">Detail Proyek</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1100">
+  <div id="appToast" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg"></div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  PAPUA-IIH v4 — Hybrid Intelligence Frontend
+// ═══════════════════════════════════════════════════════════
+
+const API = 'http://localhost:8000/api/v1';
+
+// ── State ──
+let _projects = [], _regions = [], _commodities = [], _adat = [], _forum = [], _executive = null;
+
+// ── Nav ──
+const VIEW_TITLES = {
+  landing: ['Beranda', 'Papua Integrated Intelligence for Hilirisasi'],
+  'ai-engine': ['AI Engine Dashboard', 'Analisis cerdas dari seluruh data internal platform'],
+  marketplace: ['Marketplace Proyek Investasi', 'Kelola dan evaluasi proyek investasi hilirisasi'],
+  'digital-twin': ['Digital Twin Papua Barat', 'Peta tematik kesiapan wilayah berbasis data manual'],
+  inflation: ['Monitoring Inflasi & MTHI', 'Pantau perubahan harga komoditas dan prediksi AI'],
+  forum: ['Forum FAH-PB', 'Manajemen kegiatan akselerasi hilirisasi Papua Barat'],
+  ulayat: ['Hak Ulayat & Community Equity', 'Analisis sosial dan keberlanjutan proyek dari perspektif komunitas adat'],
+  command: ['Executive Command Center', 'Dashboard eksekutif Papua Barat — untuk Gubernur, Kepala Daerah, dan Investor'],
+};
+
+function goToView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item-btn').forEach(b => b.classList.remove('active'));
+  const viewEl = document.getElementById('view-' + id);
+  if (viewEl) viewEl.classList.add('active');
+  const navBtn = document.querySelector(`.nav-item-btn[data-view="${id}"]`);
+  if (navBtn) navBtn.classList.add('active');
+  const [title, sub] = VIEW_TITLES[id] || [id, ''];
+  document.getElementById('topbarTitle').textContent = title;
+  document.getElementById('topbarSub').textContent = sub;
+  // Refresh view
+  if (id === 'landing') refreshLanding();
+  else if (id === 'ai-engine') refreshAIEngine();
+  else if (id === 'marketplace') renderProjects();
+  else if (id === 'digital-twin') renderRegions();
+  else if (id === 'inflation') renderInflation();
+  else if (id === 'forum') renderForum();
+  else if (id === 'ulayat') renderAdat();
+  else if (id === 'command') renderCommand();
+}
+
+document.querySelectorAll('.nav-item-btn').forEach(btn => {
+  btn.addEventListener('click', () => goToView(btn.dataset.view));
+});
+
+// ── Clock ──
+setInterval(() => {
+  const now = new Date();
+  document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID') + ' WIT';
+}, 1000);
+
+// ── Toast ──
+function showToast(msg, type='success') {
+  const t = document.getElementById('appToast');
+  const m = document.getElementById('toastMsg');
+  t.className = `toast align-items-center text-white border-0 bg-${type}`;
+  m.textContent = msg;
+  new bootstrap.Toast(t, {delay:3000}).show();
+}
+
+// ── API Helpers ──
+async function apiGet(path) {
+  try {
+    const r = await fetch(API + path);
+    return r.ok ? r.json() : null;
+  } catch { return null; }
+}
+
+async function apiPost(path, data) {
+  try {
+    const r = await fetch(API + path, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data),
+    });
+    return r.ok ? r.json() : null;
+  } catch { return null; }
+}
+
+async function apiDelete(path) {
+  try {
+    const r = await fetch(API + path, {method: 'DELETE'});
+    return r.ok;
+  } catch { return false; }
+}
+
+// ── Form Data ──
+function formToObj(formId) {
+  const fd = new FormData(document.getElementById(formId));
+  const obj = {};
+  fd.forEach((v, k) => { obj[k] = isNaN(v) || v==='' ? v : Number(v); });
+  return obj;
+}
+
+// ── Load All Data ──
+async function loadAll() {
+  const [p, r, c, a, f] = await Promise.all([
+    apiGet('/projects'), apiGet('/regions'), apiGet('/commodities'),
+    apiGet('/adat'), apiGet('/forum'),
+  ]);
+  _projects = (p?.items || []);
+  _regions = (r?.items || []);
+  _commodities = (c?.items || []);
+  _adat = (a?.items || []);
+  _forum = (f?.items || []);
+  return true;
+}
+
+// ══════════════════════════════════════════
+//  LANDING
+// ══════════════════════════════════════════
+async function refreshLanding() {
+  await loadAll();
+  document.getElementById('kpiProjects').textContent = _projects.length;
+  document.getElementById('kpiRegions').textContent = _regions.length;
+  document.getElementById('kpiCommodities').textContent = _commodities.length;
+  document.getElementById('kpiAdat').textContent = _adat.length;
+
+  // IRI
+  const exec = await apiGet('/ai/executive-summary');
+  if (exec) {
+    _executive = exec;
+    const iri = exec.iri?.iri ?? 0;
+    document.getElementById('iriValue').textContent = iri.toFixed(0);
+    document.getElementById('iriAssessment').textContent = exec.iri?.iri_assessment || '—';
+    document.getElementById('iriSub').textContent = `dari ${exec.total_data?.projects||0} proyek, ${exec.total_data?.regions||0} wilayah`;
+    // Animate circle
+    const circ = document.getElementById('iriCircle');
+    const dash = 314;
+    circ.style.strokeDashoffset = dash - (iri / 100) * dash;
+    // Narrative
+    const box = document.getElementById('executiveSummaryBox');
+    const noMsg = document.getElementById('noDataMsg');
+    if (exec.narrative) {
+      box.style.display = 'block'; noMsg.style.display = 'none';
+      box.textContent = exec.narrative;
+    }
+  }
+
+  // Insights
+  const ins = await apiGet('/ai/insights');
+  const typeMap = {opportunity:'success', warning:'warning', danger:'danger', info:'info'};
+  const insEl = document.getElementById('insightsList');
+  if (ins?.insights?.length) {
+    insEl.innerHTML = ins.insights.map(i => `
+      <div class="list-group-item list-group-item-action py-2 px-3 d-flex gap-2 align-items-start">
+        <span class="text-${typeMap[i.type]||'primary'} mt-1" style="font-size:18px;"><i class="bi ${i.icon}"></i></span>
+        <div>
+          <div class="fw-semibold" style="font-size:13px;">${i.title}</div>
+          <div class="text-muted" style="font-size:12px;">${i.detail}</div>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    insEl.innerHTML = `<div class="list-group-item text-center text-muted py-4 small"><i class="bi bi-info-circle me-1"></i>Masukkan data untuk mendapatkan insight AI</div>`;
+  }
+
+  // Thematic map
+  renderThematicMap('mapContent');
+}
+
+// ── Thematic Map ──
+function regionColor(status) {
+  return {
+    'Siap Investasi': '#198754',
+    'Berkembang': '#ffc107',
+    'Prioritas Pembangunan': '#dc3545',
+  }[status] || '#6c757d';
+}
+
+function renderThematicMap(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  // All 12 kabupaten Papua Barat
+  const allKab = ['Sorong','Fakfak','Manokwari','Kaimana','Teluk Bintuni','Raja Ampat','Maybrat','Tambrauw','Sorong Selatan','Manokwari Selatan','Pegunungan Arfak','Teluk Wondama'];
+  const regionMap = {};
+  _regions.forEach(r => { regionMap[r.name] = r; });
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px;">
+      ${allKab.map(name => {
+        const r = regionMap[name];
+        const status = r?.scores?.status || null;
+        const score = r?.scores?.overall_readiness;
+        const color = status ? regionColor(status) : '#6c757d';
+        return `
+          <div class="p-2 rounded-2 text-center" style="background:${color}15;border:2px solid ${color};cursor:pointer;"
+            onclick="showRegionTooltip('${name}')">
+            <div style="width:28px;height:28px;border-radius:50%;background:${color};margin:0 auto 6px;display:flex;align-items:center;justify-content:center;">
+              <i class="bi bi-geo-alt-fill text-white" style="font-size:12px;"></i>
+            </div>
+            <div style="font-size:10px;font-weight:700;color:${color};">${name}</div>
+            <div style="font-size:10px;color:#555;">${score !== undefined ? score.toFixed(0)+'/100' : 'Belum ada data'}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function showRegionTooltip(name) {
+  const r = _regions.find(x => x.name === name);
+  if (!r) { showToast(`Data ${name} belum diinput`, 'info'); return; }
+  const s = r.scores;
+  const modal = new bootstrap.Modal(document.getElementById('projectDetailModal'));
+  document.getElementById('detailModalTitle').innerHTML = `<i class="bi bi-geo-alt-fill me-2 text-success"></i>${name}`;
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="row g-3">
+      <div class="col-md-6">
+        <h6>Skor Kesiapan Wilayah</h6>
+        ${renderScoreBars([
+          ['Infrastruktur', s.infrastructure_index],
+          ['Konektivitas', s.connectivity_index],
+          ['SDM', s.human_development_index],
+          ['Ekonomi', s.economic_potential_score],
+        ])}
+      </div>
+      <div class="col-md-6">
+        <h6>Data Wilayah</h6>
+        <table class="table table-sm small">
+          <tr><td class="text-muted">Penduduk</td><td class="fw-semibold">${(r.population||0).toLocaleString('id-ID')} jiwa</td></tr>
+          <tr><td class="text-muted">Komoditas Unggulan</td><td class="fw-semibold">${r.main_commodity||'—'}</td></tr>
+          <tr><td class="text-muted">Listrik</td><td class="fw-semibold">${r.electric_coverage_pct||0}%</td></tr>
+          <tr><td class="text-muted">Internet</td><td class="fw-semibold">${r.internet_coverage_pct||0}%</td></tr>
+          <tr><td class="text-muted">Jalan Beraspal</td><td class="fw-semibold">${r.road_paved_pct||0}%</td></tr>
+          <tr><td class="text-muted">Status</td><td><span class="badge bg-${s.color==='success'?'success':s.color==='warning'?'warning':'danger'}">${s.status}</span></td></tr>
+        </table>
+      </div>
+      <div class="col-12">
+        <div class="ai-badge"><i class="bi bi-cpu-fill me-1"></i>ANALISIS AI</div>
+        <div class="ai-narrative">${r.ai_narrative || r.scores?.status || 'Analisis sedang diproses...'}</div>
+      </div>
+    </div>
+  `;
+  modal.show();
+}
+
+function renderScoreBars(items) {
+  return items.map(([label, val]) => {
+    const v = val || 0;
+    const cls = v >= 65 ? 'success' : v >= 40 ? 'warning' : 'danger';
+    return `
+      <div class="mb-2">
+        <div class="d-flex justify-content-between" style="font-size:12px;">
+          <span>${label}</span><strong>${v.toFixed(0)}/100</strong>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill bg-${cls}" style="width:${v}%"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ══════════════════════════════════════════
+//  MARKETPLACE
+// ══════════════════════════════════════════
+const SECTOR_ICONS = {Perikanan:'🐟',Pertanian:'🌿',Kehutanan:'🌳',Pariwisata:'🏖️',Energi:'⚡',Industri:'🏭',Pertambangan:'⛏️'};
+
+function renderProjects() {
+  const filterSector = document.getElementById('filterSector').value;
+  const filterAssess = document.getElementById('filterAssessment').value;
+  let items = _projects;
+  if (filterSector) items = items.filter(p => p.sector === filterSector);
+  if (filterAssess) items = items.filter(p => p.scores?.assessment === filterAssess);
+
+  document.getElementById('projectCount').innerHTML = `<span class="badge bg-primary bg-opacity-10 text-primary px-3">${items.length} proyek</span>`;
+
+  const el = document.getElementById('projectCards');
+  if (!items.length) {
+    el.innerHTML = `<div class="col-12 empty-state"><i class="bi bi-briefcase d-block"></i><p class="fw-semibold">Belum ada proyek</p><button class="btn btn-primary btn-sm mt-2" onclick="openProjectModal()"><i class="bi bi-plus-lg me-1"></i>Tambah Proyek</button></div>`;
+    return;
+  }
+
+  el.innerHTML = items.map(p => {
+    const s = p.scores || {};
+    const env = p.env_risk || {};
+    const colorMap = {success:'#198754', warning:'#ffc107', danger:'#dc3545'};
+    const aColor = colorMap[s.assessment_color] || '#0d47a1';
+    return `
+      <div class="col-md-6 col-xl-4">
+        <div class="project-card p-0 overflow-hidden">
+          <div class="p-3 d-flex gap-3">
+            <div class="sector-icon" style="background:${aColor}15;color:${aColor};">${SECTOR_ICONS[p.sector]||'📦'}</div>
+            <div class="flex-grow-1 min-w-0">
+              <div style="font-size:10px;color:#8a95a3;font-weight:600;letter-spacing:.06em;">${p.regency?.toUpperCase()||''} · ${p.sector||''}</div>
+              <div class="fw-bold" style="font-size:14px;line-height:1.3;">${p.name}</div>
+            </div>
+          </div>
+
+          <!-- Score bar -->
+          <div class="px-3 pb-2">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span style="font-size:11px;color:#8a95a3;">Skor Kelayakan</span>
+              <strong style="font-size:14px;color:${aColor};">${(s.overall||0).toFixed(0)}/100</strong>
+            </div>
+            <div class="score-bar"><div class="score-bar-fill" style="width:${s.overall||0}%;background:${aColor}"></div></div>
+          </div>
+
+          <div class="px-3 pb-3">
+            <div class="row g-2 mt-1 mb-2">
+              <div class="col-6">
+                <div style="font-size:10px;color:#8a95a3;">Investasi</div>
+                <div class="fw-semibold" style="font-size:12px;">${fmtRp(p.investment_value)}</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:10px;color:#8a95a3;">Tenaga Kerja</div>
+                <div class="fw-semibold" style="font-size:12px;">${(p.workers_needed||0).toLocaleString('id-ID')} orang</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:10px;color:#8a95a3;">Risiko Lingkungan</div>
+                <div class="fw-semibold" style="font-size:12px;color:${env.risk_color==='danger'?'#dc3545':env.risk_color==='warning'?'#ffc107':'#198754'}">${env.risk_level||'—'}</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size:10px;color:#8a95a3;">Status</div>
+                <span class="badge" style="background:${aColor}20;color:${aColor};font-size:10px;">${s.assessment||'—'}</span>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm flex-grow-1" style="font-size:12px;border-color:#0d47a1;color:#0d47a1;" onclick="showProjectDetail('${p.id}')">
+                <i class="bi bi-eye-fill me-1"></i>Detail & AI
+              </button>
+              <button class="btn btn-sm btn-outline-danger" onclick="deleteProject('${p.id}')">
+                <i class="bi bi-trash3-fill"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function fmtRp(v) {
+  if (!v) return '—';
+  if (v >= 1e12) return `Rp ${(v/1e12).toFixed(1)} T`;
+  if (v >= 1e9) return `Rp ${(v/1e9).toFixed(1)} M`;
+  if (v >= 1e6) return `Rp ${(v/1e6).toFixed(0)} Jt`;
+  return `Rp ${v.toLocaleString('id-ID')}`;
+}
+
+function openProjectModal(id) {
+  document.getElementById('projectForm').reset();
+  document.getElementById('infraPctDisplay').textContent = '50%';
+  new bootstrap.Modal(document.getElementById('projectModal')).show();
+}
+
+async function saveProject() {
+  const data = formToObj('projectForm');
+  if (!data.name || !data.regency || !data.sector) { showToast('Nama, kabupaten, dan sektor wajib diisi', 'warning'); return; }
+  const result = await apiPost('/projects', data);
+  if (result) {
+    _projects.push(result);
+    bootstrap.Modal.getInstance(document.getElementById('projectModal')).hide();
+    showToast(`Proyek "${result.name}" berhasil disimpan. Skor: ${result.scores?.overall?.toFixed(0)}/100`, 'success');
+    renderProjects();
+    refreshLanding();
+  } else {
+    showToast('Gagal menyimpan — pastikan backend berjalan', 'danger');
+  }
+}
+
+async function showProjectDetail(id) {
+  const p = _projects.find(x => x.id === id);
+  if (!p) return;
+  const s = p.scores || {}; const env = p.env_risk || {};
+  const modal = new bootstrap.Modal(document.getElementById('projectDetailModal'));
+  document.getElementById('detailModalTitle').innerHTML = `<i class="bi bi-briefcase-fill me-2 text-primary"></i>${p.name}`;
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="card border-0 bg-light p-3 h-100">
+          <h6 class="text-primary mb-3"><i class="bi bi-bar-chart-fill me-2"></i>Skor Kelayakan Investasi</h6>
+          ${renderScoreBars([
+            ['Kesiapan Lahan & Perizinan', s.land_score],
+            ['Penerimaan Masyarakat Adat', s.adat_score],
+            ['Kesiapan Infrastruktur', s.infra_score],
+            ['Potensi Ekonomi', s.economic_score],
+            ['Kelengkapan Data', s.completeness_score],
+          ])}
+          <div class="text-center mt-3 p-3 rounded-3" style="background:#0d47a120;">
+            <div style="font-size:32px;font-weight:800;color:#0d47a1;">${(s.overall||0).toFixed(0)}</div>
+            <div style="font-size:12px;color:#555;">dari 100 — <strong>${s.assessment||'—'}</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <table class="table table-sm small">
+          <tr><td class="text-muted">Lokasi</td><td class="fw-semibold">${p.regency||'—'}</td></tr>
+          <tr><td class="text-muted">Sektor</td><td>${p.sector||'—'}</td></tr>
+          <tr><td class="text-muted">Nilai Investasi</td><td class="fw-semibold text-success">${fmtRp(p.investment_value)}</td></tr>
+          <tr><td class="text-muted">Luas Area</td><td>${p.area_ha||0} Ha</td></tr>
+          <tr><td class="text-muted">Produksi/tahun</td><td>${(p.annual_production||0).toLocaleString('id-ID')} ton</td></tr>
+          <tr><td class="text-muted">Tenaga Kerja</td><td>${(p.workers_needed||0).toLocaleString('id-ID')} orang</td></tr>
+          <tr><td class="text-muted">Status Lahan</td><td>${p.land_status||'—'}</td></tr>
+          <tr><td class="text-muted">Status Adat</td><td>${p.adat_status||'—'}</td></tr>
+          <tr><td class="text-muted">Risiko Lingkungan</td><td>${env.risk_level||'—'}</td></tr>
+        </table>
+        <div class="p-2 rounded-2 text-center" style="background:${env.risk_color==='danger'?'#dc354520':env.risk_color==='warning'?'#ffc10720':'#19875420'}">
+          <small class="text-muted">Environmental Risk Score</small>
+          <div class="fw-bold" style="font-size:18px;">${env.risk_score||0}/100</div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="ai-badge"><i class="bi bi-cpu-fill me-1"></i>ANALISIS AI — RINGKASAN PROYEK</div>
+        <div class="ai-narrative">${p.ai_narrative||'Belum ada narasi AI'}</div>
+      </div>
+    </div>
+  `;
+  modal.show();
+}
+
+async function deleteProject(id) {
+  if (!confirm('Hapus proyek ini?')) return;
+  const ok = await apiDelete('/projects/' + id);
+  if (ok) {
+    _projects = _projects.filter(p => p.id !== id);
+    renderProjects(); refreshLanding();
+    showToast('Proyek berhasil dihapus', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  DIGITAL TWIN
+// ══════════════════════════════════════════
+function renderRegions() {
+  renderThematicMap('dtMapContainer');
+
+  // Ranking table
+  const ranked = [..._regions].sort((a,b) => (b.scores?.overall_readiness||0) - (a.scores?.overall_readiness||0));
+  const rankEl = document.getElementById('regionRankTable');
+  if (!ranked.length) {
+    rankEl.innerHTML = `<div class="empty-state"><i class="bi bi-geo-alt d-block"></i><p class="small">Belum ada data</p></div>`;
+  } else {
+    rankEl.innerHTML = `
+      <table class="table data-table mb-0">
+        <thead><tr><th>#</th><th>Wilayah</th><th>Status</th><th>Skor</th></tr></thead>
+        <tbody>
+          ${ranked.map((r,i) => {
+            const s = r.scores || {};
+            const cmap = {success:'success',warning:'warning',danger:'danger'};
+            return `<tr>
+              <td class="text-muted fw-bold">${i+1}</td>
+              <td class="fw-semibold">${r.name}</td>
+              <td><span class="badge bg-${cmap[s.color]||'secondary'} bg-opacity-15 text-${cmap[s.color]||'secondary'}" style="font-size:10px;">${s.status||'—'}</span></td>
+              <td class="fw-bold text-${cmap[s.color]||'secondary'}">${(s.overall_readiness||0).toFixed(0)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  // Detail table
+  const tbody = document.getElementById('regionTableBody');
+  if (!_regions.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data wilayah</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = _regions.map(r => {
+    const s = r.scores || {};
+    const cmap = {success:'success',warning:'warning',danger:'danger'};
+    return `<tr>
+      <td class="fw-semibold">${r.name}</td>
+      <td>${(r.population||0).toLocaleString('id-ID')}</td>
+      <td><div class="score-bar" style="width:80px;"><div class="score-bar-fill bg-primary" style="width:${s.infrastructure_index||0}%"></div></div><small>${(s.infrastructure_index||0).toFixed(0)}%</small></td>
+      <td><div class="score-bar" style="width:80px;"><div class="score-bar-fill bg-info" style="width:${s.connectivity_index||0}%"></div></div><small>${(s.connectivity_index||0).toFixed(0)}%</small></td>
+      <td><div class="score-bar" style="width:80px;"><div class="score-bar-fill bg-success" style="width:${s.economic_potential_score||0}%"></div></div><small>${(s.economic_potential_score||0).toFixed(0)}%</small></td>
+      <td><span class="badge bg-${cmap[s.color]||'secondary'}" style="font-size:10px;">${s.status||'—'}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick="showRegionTooltip('${r.name}')"><i class="bi bi-eye-fill"></i></button>
+        <button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteRegion('${r.id}')"><i class="bi bi-trash3-fill"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function openRegionModal() { document.getElementById('regionForm').reset(); new bootstrap.Modal(document.getElementById('regionModal')).show(); }
+
+async function saveRegion() {
+  const data = formToObj('regionForm');
+  if (!data.name) { showToast('Nama wilayah wajib diisi', 'warning'); return; }
+  const result = await apiPost('/regions', data);
+  if (result) {
+    _regions.push(result);
+    bootstrap.Modal.getInstance(document.getElementById('regionModal')).hide();
+    showToast(`Data wilayah "${result.name}" berhasil disimpan`, 'success');
+    renderRegions(); refreshLanding();
+  } else {
+    showToast('Gagal menyimpan — pastikan backend berjalan', 'danger');
+  }
+}
+
+async function deleteRegion(id) {
+  if (!confirm('Hapus data wilayah ini?')) return;
+  if (await apiDelete('/regions/' + id)) {
+    _regions = _regions.filter(r => r.id !== id);
+    renderRegions(); refreshLanding();
+    showToast('Data wilayah berhasil dihapus', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  INFLASI
+// ══════════════════════════════════════════
+function renderInflation() {
+  // KPI
+  const kpiEl = document.getElementById('inflationKpi');
+  if (_commodities.length) {
+    const risky = _commodities.filter(c => c.scores?.risk_level === 'Tinggi').length;
+    const avgChange = _commodities.reduce((s,c) => s + Math.abs(c.scores?.price_change_pct||0), 0) / _commodities.length;
+    kpiEl.innerHTML = `
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-icon bg-warning bg-opacity-10 text-warning mb-2"><i class="bi bi-basket-fill"></i></div><div class="kpi-value text-warning">${_commodities.length}</div><div class="kpi-label">Komoditas Dipantau</div></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-icon bg-danger bg-opacity-10 text-danger mb-2"><i class="bi bi-exclamation-triangle-fill"></i></div><div class="kpi-value text-danger">${risky}</div><div class="kpi-label">Komoditas Risiko Tinggi</div></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-icon bg-primary bg-opacity-10 text-primary mb-2"><i class="bi bi-graph-up"></i></div><div class="kpi-value text-primary">${avgChange.toFixed(1)}%</div><div class="kpi-label">Rata-rata Perubahan Harga</div></div></div>
+      <div class="col-md-3"><div class="kpi-card"><div class="kpi-icon bg-success bg-opacity-10 text-success mb-2"><i class="bi bi-shield-check-fill"></i></div><div class="kpi-value text-success">${_commodities.length - risky}</div><div class="kpi-label">Komoditas Stabil</div></div></div>
+    `;
+  } else {
+    kpiEl.innerHTML = '';
+  }
+
+  // Table
+  const tbody = document.getElementById('commodityTableBody');
+  if (!_commodities.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data komoditas</td></tr>`;
+  } else {
+    tbody.innerHTML = _commodities.map(c => {
+      const s = c.scores || {};
+      const ch = s.price_change_pct || 0;
+      const chSign = ch > 0 ? '+' : '';
+      const chColor = ch > 10 ? 'text-danger' : ch > 3 ? 'text-warning' : ch < 0 ? 'text-success' : 'text-muted';
+      return `<tr>
+        <td class="fw-semibold">${c.name}</td>
+        <td>Rp ${(c.price_last_month||0).toLocaleString('id-ID')}</td>
+        <td>Rp ${(c.price_current||0).toLocaleString('id-ID')}</td>
+        <td class="${chColor} fw-bold">${chSign}${ch.toFixed(1)}%</td>
+        <td>Rp ${(s.predicted_price_next_month||0).toLocaleString('id-ID')}</td>
+        <td><span class="badge bg-${s.risk_color||'secondary'}">${s.risk_level||'—'}</span></td>
+        <td>
+          <button class="btn btn-sm btn-outline-warning" onclick="showCommodityDetail('${c.id}')"><i class="bi bi-eye-fill"></i></button>
+          <button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteCommodity('${c.id}')"><i class="bi bi-trash3-fill"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Recommendations
+  const recEl = document.getElementById('inflationRecommendations');
+  const risky = _commodities.filter(c => c.scores?.risk_level !== 'Rendah');
+  if (!risky.length) {
+    recEl.innerHTML = `<div class="empty-state"><i class="bi bi-check-circle-fill text-success d-block" style="font-size:32px;"></i><p class="small mt-2">Semua komoditas stabil</p></div>`;
+  } else {
+    recEl.innerHTML = risky.map(c => `
+      <div class="mb-3 p-3 rounded-3" style="background:#fff8e1;border-left:3px solid #ffc107;">
+        <div class="fw-bold" style="font-size:13px;"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>${c.name}</div>
+        <div class="text-muted" style="font-size:12px;">${c.ai_narrative||'Perlu perhatian pada stabilitas harga komoditas ini.'}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function openCommodityModal() { document.getElementById('commodityForm').reset(); new bootstrap.Modal(document.getElementById('commodityModal')).show(); }
+
+async function saveCommodity() {
+  const data = formToObj('commodityForm');
+  if (!data.name || !data.price_last_month || !data.price_current) { showToast('Nama dan harga wajib diisi', 'warning'); return; }
+  const result = await apiPost('/commodities', data);
+  if (result) {
+    _commodities.push(result);
+    bootstrap.Modal.getInstance(document.getElementById('commodityModal')).hide();
+    showToast(`Data ${result.name} berhasil disimpan`, 'success');
+    renderInflation();
+  } else { showToast('Gagal menyimpan', 'danger'); }
+}
+
+async function showCommodityDetail(id) {
+  const c = _commodities.find(x => x.id === id);
+  if (!c) return;
+  const s = c.scores || {};
+  const modal = new bootstrap.Modal(document.getElementById('projectDetailModal'));
+  document.getElementById('detailModalTitle').innerHTML = `<i class="bi bi-basket-fill me-2 text-warning"></i>${c.name}`;
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="row g-3">
+      <div class="col-md-6">
+        <table class="table table-sm small">
+          <tr><td>Wilayah</td><td class="fw-semibold">${c.region||'—'}</td></tr>
+          <tr><td>Harga Bulan Lalu</td><td>Rp ${(c.price_last_month||0).toLocaleString('id-ID')}/${c.unit||'kg'}</td></tr>
+          <tr><td>Harga Sekarang</td><td class="fw-semibold">Rp ${(c.price_current||0).toLocaleString('id-ID')}/${c.unit||'kg'}</td></tr>
+          <tr><td>Perubahan Harga</td><td class="fw-bold ${s.price_change_pct>0?'text-danger':'text-success'}">${s.price_change_pct>0?'+':''}${(s.price_change_pct||0).toFixed(1)}%</td></tr>
+          <tr><td>Prediksi Bulan Depan</td><td class="fw-bold text-primary">Rp ${(s.predicted_price_next_month||0).toLocaleString('id-ID')}</td></tr>
+          <tr><td>Risiko</td><td><span class="badge bg-${s.risk_color||'secondary'}">${s.risk_level||'—'}</span></td></tr>
+          <tr><td>Tekanan Pasokan</td><td>${s.supply_pressure||'—'}</td></tr>
+          <tr><td>Volume Produksi</td><td>${(c.production_volume||0).toLocaleString('id-ID')} ton/bln</td></tr>
+          <tr><td>Stok Tersedia</td><td>${(c.stock_available||0).toLocaleString('id-ID')} ton</td></tr>
+        </table>
+      </div>
+      <div class="col-md-6">
+        <h6>Simulasi Dampak Produksi</h6>
+        <div class="p-3 rounded-3 bg-light mb-2" style="font-size:12px;">
+          <strong>Jika produksi naik 20%:</strong><br>
+          Tekanan harga berkurang, prediksi harga turun ~${(s.price_change_pct * 0.3).toFixed(1)}%
+        </div>
+        <div class="p-3 rounded-3 bg-light" style="font-size:12px;">
+          <strong>Jika produksi turun 20%:</strong><br>
+          Tekanan harga meningkat, prediksi harga naik ~${(Math.abs(s.price_change_pct) * 0.4 + 3).toFixed(1)}%
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="ai-badge"><i class="bi bi-cpu-fill me-1"></i>REKOMENDASI AI</div>
+        <div class="ai-narrative">${c.ai_narrative||'—'}</div>
+      </div>
+    </div>
+  `;
+  modal.show();
+}
+
+async function deleteCommodity(id) {
+  if (!confirm('Hapus data komoditas ini?')) return;
+  if (await apiDelete('/commodities/' + id)) {
+    _commodities = _commodities.filter(c => c.id !== id);
+    renderInflation();
+    showToast('Data komoditas berhasil dihapus', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  FORUM
+// ══════════════════════════════════════════
+function renderForum() {
+  const el = document.getElementById('forumList');
+  if (!_forum.length) {
+    el.innerHTML = `<div class="empty-state"><i class="bi bi-calendar3 d-block"></i><p>Belum ada kegiatan diinput</p></div>`;
+  } else {
+    const statusColors = {Direncanakan:'primary', Berjalan:'warning', Selesai:'success', Ditunda:'secondary'};
+    el.innerHTML = `<div class="list-group list-group-flush">` + _forum.map(a => `
+      <div class="list-group-item p-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="text-center" style="min-width:44px;">
+            <div class="rounded-2 p-1" style="background:#0d47a115;">
+              <i class="bi bi-calendar-event text-primary" style="font-size:18px;"></i>
+            </div>
+          </div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <span class="fw-bold" style="font-size:14px;">${a.name}</span>
+              <span class="badge bg-${statusColors[a.status]||'secondary'} bg-opacity-15 text-${statusColors[a.status]||'secondary'}" style="font-size:10px;">${a.status}</span>
+            </div>
+            <div class="text-muted" style="font-size:12px;">
+              <i class="bi bi-calendar3 me-1"></i>${a.date||'—'}
+              <i class="bi bi-geo-alt ms-2 me-1"></i>${a.location||'—'}
+              <i class="bi bi-people ms-2 me-1"></i>${a.participants_count||0} peserta
+            </div>
+            ${a.objective ? `<div class="mt-1" style="font-size:12px;color:#555;">${a.objective}</div>` : ''}
+            ${a.ai_analysis ? `
+              <div class="mt-2 p-2 rounded-2" style="background:#e8f0fe;font-size:11px;">
+                <i class="bi bi-cpu-fill text-primary me-1"></i><strong>AI:</strong>
+                ${a.ai_analysis.action_items?.length ? a.ai_analysis.action_items.slice(0,2).map((x,i)=>`${i+1}. ${x}`).join(' ') : a.ai_analysis.recommendation||''}
+              </div>
+            ` : ''}
+          </div>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteForum('${a.id}')"><i class="bi bi-trash3-fill"></i></button>
+        </div>
+      </div>
+    `).join('') + '</div>';
+  }
+
+  // Stats
+  const statsEl = document.getElementById('forumStats');
+  const statusMap = {};
+  _forum.forEach(a => { statusMap[a.status] = (statusMap[a.status]||0) + 1; });
+  const sColors = {Direncanakan:'primary',Berjalan:'warning',Selesai:'success',Ditunda:'secondary'};
+  statsEl.innerHTML = !_forum.length ? `<div class="text-muted small text-center py-3">Belum ada kegiatan</div>` :
+    Object.entries(statusMap).map(([k,v]) => `
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span style="font-size:13px;">${k}</span>
+        <span class="badge bg-${sColors[k]||'secondary'} rounded-pill">${v}</span>
+      </div>
+    `).join('') + `
+      <div class="d-flex justify-content-between align-items-center pt-2">
+        <span style="font-size:13px;font-weight:600;">Total</span>
+        <span class="badge bg-primary rounded-pill">${_forum.length}</span>
+      </div>
+    `;
+}
+
+function openForumModal() { document.getElementById('forumForm').reset(); new bootstrap.Modal(document.getElementById('forumModal')).show(); }
+
+async function saveForum() {
+  const data = formToObj('forumForm');
+  if (!data.name) { showToast('Nama kegiatan wajib diisi', 'warning'); return; }
+  const result = await apiPost('/forum', data);
+  if (result) {
+    _forum.push(result);
+    bootstrap.Modal.getInstance(document.getElementById('forumModal')).hide();
+    showToast('Kegiatan berhasil disimpan', 'success');
+    renderForum();
+  } else { showToast('Gagal menyimpan', 'danger'); }
+}
+
+async function deleteForum(id) {
+  if (!confirm('Hapus kegiatan ini?')) return;
+  if (await apiDelete('/forum/' + id)) {
+    _forum = _forum.filter(f => f.id !== id);
+    renderForum();
+    showToast('Kegiatan berhasil dihapus', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  ADAT / ULAYAT
+// ══════════════════════════════════════════
+function renderAdat() {
+  const tbody = document.getElementById('adatTableBody');
+  if (!_adat.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4 small">Belum ada data wilayah adat</td></tr>`;
+  } else {
+    tbody.innerHTML = _adat.map(a => {
+      const s = a.scores || {};
+      return `<tr>
+        <td class="fw-semibold">${a.territory_name}</td>
+        <td>${a.community_name||'—'}</td>
+        <td class="fw-bold text-warning">${a.community_equity_pct||0}%</td>
+        <td>
+          <div class="score-bar mb-1"><div class="score-bar-fill bg-success" style="width:${s.social_acceptance_score||0}%"></div></div>
+          <small>${(s.social_acceptance_score||0).toFixed(0)}/100</small>
+        </td>
+        <td><span class="badge bg-${s.conflict_risk_color||'secondary'}">${s.conflict_risk_level||'—'}</span></td>
+        <td><span class="badge bg-${s.rec_color||'secondary'} bg-opacity-15 text-${s.rec_color||'secondary'}" style="font-size:10px;">${s.recommendation||'—'}</span></td>
+        <td>
+          <button class="btn btn-sm btn-outline-secondary" onclick="showAdatDetail('${a.id}')"><i class="bi bi-eye-fill"></i></button>
+          <button class="btn btn-sm btn-outline-danger ms-1" onclick="deleteAdat('${a.id}')"><i class="bi bi-trash3-fill"></i></button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Equity chart (simple horizontal bars)
+  const chartEl = document.getElementById('equityChart');
+  if (!_adat.length) {
+    chartEl.innerHTML = `<div class="empty-state"><i class="bi bi-shield-check d-block"></i><p class="small">Belum ada data adat</p></div>`;
+  } else {
+    chartEl.innerHTML = `<h6 class="mb-3">Porsi Kepemilikan Komunitas</h6>` + _adat.map(a => `
+      <div class="mb-3">
+        <div class="d-flex justify-content-between" style="font-size:12px;"><span>${a.territory_name}</span><strong>${a.community_equity_pct||0}%</strong></div>
+        <div class="d-flex rounded-2 overflow-hidden" style="height:18px;background:#e8ecf0;">
+          <div style="width:${a.community_equity_pct||0}%;background:#b8860b;"></div>
+          <div style="flex:1;background:#0d47a130;"></div>
+        </div>
+        <div class="d-flex justify-content-between" style="font-size:10px;color:#8a95a3;margin-top:2px;">
+          <span>Komunitas ${a.community_equity_pct||0}%</span>
+          <span>Investor/Pemda ${100-(a.community_equity_pct||0)}%</span>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function openAdatModal() { document.getElementById('adatForm').reset(); new bootstrap.Modal(document.getElementById('adatModal')).show(); }
+
+async function saveAdat() {
+  const data = formToObj('adatForm');
+  if (!data.territory_name) { showToast('Nama wilayah adat wajib diisi', 'warning'); return; }
+  const result = await apiPost('/adat', data);
+  if (result) {
+    _adat.push(result);
+    bootstrap.Modal.getInstance(document.getElementById('adatModal')).hide();
+    showToast('Data wilayah adat berhasil disimpan', 'success');
+    renderAdat();
+  } else { showToast('Gagal menyimpan', 'danger'); }
+}
+
+async function showAdatDetail(id) {
+  const a = _adat.find(x => x.id === id);
+  if (!a) return;
+  const s = a.scores || {};
+  const modal = new bootstrap.Modal(document.getElementById('projectDetailModal'));
+  document.getElementById('detailModalTitle').innerHTML = `<i class="bi bi-shield-fill-check me-2"></i>${a.territory_name}`;
+  document.getElementById('detailModalBody').innerHTML = `
+    <div class="row g-3">
+      <div class="col-md-6">
+        ${renderScoreBars([
+          ['Penerimaan Sosial', s.social_acceptance_score],
+          ['Community Equity Index', s.community_equity_index],
+          ['Distribusi Manfaat', s.benefit_distribution_score],
+          ['Sustainability Score', s.sustainability_score],
+        ])}
+        <div class="mt-3 p-2 rounded-2 text-center" style="background:${s.conflict_risk_color==='danger'?'#dc354520':s.conflict_risk_color==='warning'?'#ffc10720':'#19875420'}">
+          <small>Risiko Konflik</small>
+          <div class="fw-bold">${s.conflict_risk_level||'—'} (${(s.conflict_risk_score||0).toFixed(0)}/100)</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <table class="table table-sm small">
+          <tr><td>Komunitas</td><td class="fw-semibold">${a.community_name||'—'}</td></tr>
+          <tr><td>Jumlah KK</td><td>${(a.household_count||0).toLocaleString('id-ID')}</td></tr>
+          <tr><td>Luas Wilayah</td><td>${(a.area_ha||0).toLocaleString('id-ID')} Ha</td></tr>
+          <tr><td>Komoditas Dikelola</td><td>${a.managed_commodities||'—'}</td></tr>
+          <tr><td>Status Persetujuan</td><td>${a.consent_status||'—'}</td></tr>
+          <tr><td>Dukungan Warga</td><td class="fw-bold text-success">${a.community_support_pct||0}%</td></tr>
+        </table>
+      </div>
+      <div class="col-12">
+        <div class="ai-badge"><i class="bi bi-cpu-fill me-1"></i>ANALISIS AI — KONDISI SOSIAL</div>
+        <div class="ai-narrative">${a.ai_narrative||'—'}</div>
+      </div>
+    </div>
+  `;
+  modal.show();
+}
+
+async function deleteAdat(id) {
+  if (!confirm('Hapus data wilayah adat ini?')) return;
+  if (await apiDelete('/adat/' + id)) {
+    _adat = _adat.filter(a => a.id !== id);
+    renderAdat();
+    showToast('Data wilayah adat berhasil dihapus', 'success');
+  }
+}
+
+// ══════════════════════════════════════════
+//  AI ENGINE DASHBOARD
+// ══════════════════════════════════════════
+async function refreshAIEngine() {
+  await loadAll();
+  const exec = await apiGet('/ai/executive-summary');
+  const scoreCards = document.getElementById('aiScoreCards');
+  if (!exec) {
+    scoreCards.innerHTML = `<div class="col-12 empty-state"><i class="bi bi-cpu d-block"></i><p>Masukkan data terlebih dahulu</p></div>`;
+    return;
+  }
+  const iri = exec.iri || {};
+  const scores = [
+    {label:'Papua IRI', val: iri.iri, icon:'bi-cpu-fill', color:'primary'},
+    {label:'Investment Readiness', val: iri.investment_readiness_score, icon:'bi-briefcase-fill', color:'success'},
+    {label:'Economic Score', val: iri.regional_economic_score, icon:'bi-graph-up-arrow', color:'info'},
+    {label:'Inflation Stability', val: iri.inflation_stability_score, icon:'bi-shield-check-fill', color:'warning'},
+    {label:'Community Acceptance', val: iri.community_acceptance_score, icon:'bi-people-fill', color:'secondary'},
+    {label:'Infrastructure Score', val: iri.infrastructure_score, icon:'bi-building-fill', color:'dark'},
+    {label:'Data Trust Score', val: iri.data_trust_score, icon:'bi-database-fill', color:'primary'},
+  ];
+  scoreCards.innerHTML = scores.map(s => `
+    <div class="col-md-3 col-lg-auto" style="flex:1;min-width:160px;">
+      <div class="kpi-card text-center">
+        <div class="kpi-icon bg-${s.color} bg-opacity-10 text-${s.color} mb-2 mx-auto"><i class="bi ${s.icon}"></i></div>
+        <div class="kpi-value text-${s.color}">${s.val?.toFixed(0)||'—'}</div>
+        <div class="kpi-label">${s.label}</div>
+        <div class="score-bar mt-2"><div class="score-bar-fill bg-${s.color}" style="width:${s.val||0}%"></div></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Project analysis
+  const projEl = document.getElementById('aiProjectAnalysis');
+  const byStatus = exec.projects_summary || {};
+  if (Object.values(byStatus).every(v => v === 0)) {
+    projEl.innerHTML = `<div class="empty-state"><i class="bi bi-briefcase d-block"></i><p>Belum ada proyek</p></div>`;
+  } else {
+    const colorMap = {'Layak Ditawarkan':'success', 'Perlu Perbaikan':'warning', 'Risiko Tinggi':'danger'};
+    projEl.innerHTML = Object.entries(byStatus).map(([k,v]) => `
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span class="fw-semibold" style="font-size:13px;">${k}</span>
+        <span class="badge bg-${colorMap[k]||'secondary'} rounded-pill fs-6">${v}</span>
+      </div>
+    `).join('') + (exec.high_risk_commodities?.length ? `
+      <hr>
+      <div class="fw-semibold mb-2" style="font-size:13px;"><i class="bi bi-exclamation-triangle text-danger me-1"></i>Komoditas Risiko Tinggi</div>
+      ${exec.high_risk_commodities.map(c => `
+        <div class="d-flex justify-content-between py-1" style="font-size:12px;">
+          <span>${c.name}</span>
+          <span class="text-danger fw-bold">+${c.price_change_pct?.toFixed(1)||0}%</span>
+        </div>
+      `).join('')}
+    ` : '');
+  }
+
+  // Region ranking
+  const rankEl = document.getElementById('aiRegionRanking');
+  if (exec.region_ranking?.length) {
+    rankEl.innerHTML = `
+      <table class="table data-table mb-0">
+        <thead><tr><th>#</th><th>Wilayah</th><th>Status</th><th>Skor</th></tr></thead>
+        <tbody>
+          ${exec.region_ranking.map((r,i) => {
+            const cmap = {success:'success',warning:'warning',danger:'danger'};
+            return `<tr>
+              <td class="text-muted fw-bold">${i+1}</td>
+              <td>${r.name}</td>
+              <td><span class="badge bg-${cmap[r.color]||'secondary'} bg-opacity-15 text-${cmap[r.color]||'secondary'}" style="font-size:10px;">${r.status||'—'}</span></td>
+              <td class="fw-bold text-${cmap[r.color]||'secondary'}">${(r.overall_readiness||0).toFixed(0)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  } else {
+    rankEl.innerHTML = `<div class="empty-state py-4"><i class="bi bi-geo-alt d-block"></i><p class="small">Belum ada data wilayah</p></div>`;
+  }
+
+  // Narrative
+  document.getElementById('aiExecutiveNarrative').textContent = exec.narrative || 'Masukkan lebih banyak data untuk analisis yang lebih akurat.';
+}
+
+// ══════════════════════════════════════════
+//  COMMAND CENTER
+// ══════════════════════════════════════════
+async function renderCommand() {
+  await loadAll();
+  const exec = await apiGet('/ai/executive-summary');
+  if (!exec) {
+    document.getElementById('commandNarrative').textContent = 'Masukkan data terlebih dahulu untuk mendapatkan Executive Summary.';
+    return;
+  }
+  const iri = exec.iri || {};
+
+  // Score cards
+  const cards = [
+    {k:'Papua Integrated IRI', v:iri.iri, icon:'bi-cpu-fill', bg:'linear-gradient(135deg,#0d47a1,#1565c0)', extra:iri.iri_assessment},
+    {k:'Investment Readiness', v:iri.investment_readiness_score, icon:'bi-briefcase-fill', bg:'linear-gradient(135deg,#1a6b3a,#2e7d32)'},
+    {k:'Regional Economic Score', v:iri.regional_economic_score, icon:'bi-graph-up-arrow', bg:'linear-gradient(135deg,#006064,#00838f)'},
+    {k:'Inflation Stability', v:iri.inflation_stability_score, icon:'bi-shield-check-fill', bg:'linear-gradient(135deg,#7b5800,#a17900)'},
+    {k:'Community Acceptance', v:iri.community_acceptance_score, icon:'bi-people-fill', bg:'linear-gradient(135deg,#4527a0,#512da8)'},
+    {k:'Infrastructure Score', v:iri.infrastructure_score, icon:'bi-building-fill', bg:'linear-gradient(135deg,#1b5e20,#2e7d32)'},
+    {k:'Data Trust Score', v:iri.data_trust_score, icon:'bi-database-fill', bg:'linear-gradient(135deg,#37474f,#455a64)'},
+    {k:'Total Proyek Aktif', v:exec.total_data?.projects, icon:'bi-folder-fill', bg:'linear-gradient(135deg,#880e4f,#ad1457)', isCount:true},
+  ];
+  document.getElementById('commandScoreCards').innerHTML = cards.map(c => `
+    <div class="col-md-3">
+      <div class="kpi-card text-white h-100" style="background:${c.bg};">
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <div style="width:40px;height:40px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">
+            <i class="bi ${c.icon}"></i>
+          </div>
+          <div>
+            <div style="font-size:10px;opacity:.7;letter-spacing:.06em;">${c.k}</div>
+            ${c.extra ? `<div style="font-size:10px;opacity:.8;">${c.extra}</div>` : ''}
+          </div>
+        </div>
+        <div style="font-size:36px;font-weight:800;line-height:1;">${c.isCount ? (c.v||0) : (c.v?.toFixed(0)||'—')}</div>
+        ${!c.isCount ? `
+          <div style="height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:10px;">
+            <div style="height:100%;width:${c.v||0}%;background:rgba(255,255,255,.6);border-radius:2px;transition:width .6s;"></div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // Narrative
+  document.getElementById('commandNarrative').textContent = exec.narrative;
+
+  // Score bar chart
+  const indicators = [
+    {n:'Investment', v:iri.investment_readiness_score||0, c:'#0d47a1'},
+    {n:'Economic', v:iri.regional_economic_score||0, c:'#1a6b3a'},
+    {n:'Inflation', v:iri.inflation_stability_score||0, c:'#a17900'},
+    {n:'Community', v:iri.community_acceptance_score||0, c:'#4527a0'},
+    {n:'Infrastructure', v:iri.infrastructure_score||0, c:'#455a64'},
+  ];
+  document.getElementById('commandRadarChart').innerHTML = `
+    <div class="mini-chart" style="height:140px;align-items:flex-end;gap:8px;">
+      ${indicators.map(ind => `
+        <div class="text-center" style="flex:1;">
+          <div style="font-size:11px;font-weight:700;color:${ind.c};margin-bottom:2px;">${ind.v.toFixed(0)}</div>
+          <div style="height:${Math.max(8,ind.v)}px;background:${ind.c};border-radius:4px 4px 0 0;transition:height .8s;"></div>
+          <div style="font-size:9px;color:#8a95a3;margin-top:4px;">${ind.n}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // Top regions
+  const topRegEl = document.getElementById('commandTopRegions');
+  if (exec.region_ranking?.length) {
+    topRegEl.innerHTML = exec.region_ranking.map((r,i) => {
+      const cmap = {success:'#198754',warning:'#ffc107',danger:'#dc3545'};
+      return `
+        <div class="d-flex align-items-center gap-3 px-3 py-2.5 border-bottom" style="padding:10px 16px;border-bottom:1px solid #f0f4f8;">
+          <span class="fw-bold text-muted" style="font-size:16px;min-width:24px;">${i+1}</span>
+          <div class="flex-grow-1">
+            <div class="fw-semibold" style="font-size:13px;">${r.name}</div>
+            <div class="score-bar mt-1"><div class="score-bar-fill" style="width:${r.overall_readiness||0}%;background:${cmap[r.color]||'#0d47a1'}"></div></div>
+          </div>
+          <span class="fw-bold" style="color:${cmap[r.color]||'#0d47a1'};font-size:14px;">${(r.overall_readiness||0).toFixed(0)}</span>
+        </div>
+      `;
+    }).join('');
+  } else {
+    document.getElementById('commandTopRegions').innerHTML = `<div class="empty-state py-4"><i class="bi bi-geo-alt d-block"></i><p class="small">Belum ada data wilayah</p></div>`;
+  }
+
+  // Project status
+  const byStatus = exec.projects_summary || {};
+  const colorMap2 = {'Layak Ditawarkan':'#198754','Perlu Perbaikan':'#ffc107','Risiko Tinggi':'#dc3545'};
+  const total2 = Object.values(byStatus).reduce((a,b) => a+b, 0);
+  document.getElementById('commandProjectStatus').innerHTML = !total2 ?
+    `<div class="empty-state py-4"><i class="bi bi-briefcase d-block"></i><p class="small">Belum ada proyek</p></div>` :
+    `<div style="padding:16px;">` + Object.entries(byStatus).filter(([,v]) => v > 0).map(([k,v]) => `
+      <div class="mb-3">
+        <div class="d-flex justify-content-between mb-1" style="font-size:12px;">
+          <span class="fw-semibold">${k}</span>
+          <span>${v} proyek</span>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:${(v/total2)*100}%;background:${colorMap2[k]||'#0d47a1'}"></div></div>
+      </div>
+    `).join('') + '</div>';
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+(async () => {
+  await loadAll();
+  refreshLanding();
+})();
+</script>
+</body>
+</html>
